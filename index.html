@@ -620,24 +620,24 @@
     {
       id: "mediestudio", shelf: "tools", size: "half", sig: "cyan",
       title: "MedieStudio",
-      desc: "Video editing in your browser: cut, trim, text, subtitles, effects and MP4 export. The footage never leaves your machine. Danish interface.",
+      desc: "Video editing in your browser or as a Windows app: cut, trim, text, subtitles, effects and MP4 export. The footage never leaves your machine. Danish interface.",
       img: "mediestudio", url: "https://mediestudio.gitato.net", cta: "Open",
-      runs: ["browser"], repo: "mediestudio",
+      runs: ["browser", "windows"], repo: "mediestudio", release: true,
     },
   ];
 
-  // Baked from the GitHub API on 22 Sep 2026. Used until (or instead of) the
+  // Baked from the GitHub API on 28 Sep 2026. Used until (or instead of) the
   // live read below, so the board is never empty and never blocks render.
   const BAKED = {
-    at: "2026-09-22",
+    at: "2026-09-28",
     pushed: {
-      "rl-tracker-releases": "2026-09-10T11:54:08Z", "rl-rank-overlay": "2026-09-04T01:50:48Z",
-      "rl-training-randomizer": "2026-09-04T01:51:01Z", "gitato-game": "2026-09-04T01:42:42Z",
-      "sprunkiverse": "2026-09-25T00:31:06Z", "beatsurfer": "2026-09-04T01:42:10Z",
-      "frequency-pilot": "2026-09-04T01:42:12Z", "addson": "2026-09-04T01:42:15Z",
-      "mediestudio": "2026-09-06T01:05:56Z",
+      "rl-tracker-releases": "2026-09-10T11:54:08Z", "rl-rank-overlay": "2026-09-23T20:00:18Z",
+      "rl-training-randomizer": "2026-09-23T20:00:21Z", "gitato-game": "2026-09-23T23:38:02Z",
+      "sprunkiverse": "2026-09-25T00:26:12Z", "beatsurfer": "2026-09-23T23:10:39Z",
+      "frequency-pilot": "2026-09-23T23:15:32Z", "addson": "2026-09-23T19:31:56Z",
+      "mediestudio": "2026-09-28T09:58:55Z",
     },
-    tags: { "rl-tracker-releases": "v2026.09.10", "rl-rank-overlay": "v1.1.3", "rl-training-randomizer": "v1.3.0" },
+    tags: { "rl-tracker-releases": "v2026.09.10", "rl-rank-overlay": "v1.1.3", "rl-training-randomizer": "v1.3.0", "mediestudio": "v1.3.0" },
   };
 
   const RUNS = {
@@ -789,7 +789,7 @@
 
   // ── Board + "updated" lines ──────────────────────────────────────────────
   // One unauthenticated call to GitHub for every repo's last push, plus the
-  // latest release tag of the three downloads. Cached for an hour in this
+  // latest release tag of each download. Cached for an hour in this
   // browser only; any failure leaves the baked values in place.
   const boardEl = document.getElementById("board");
   const CACHE_KEY = "gitato.board.v1";
