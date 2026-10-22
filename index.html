@@ -727,7 +727,7 @@
           <h2 class="gt-h2" id="rl-h">Rocket League</h2>
           <span class="shelf__rule" aria-hidden="true"></span>
         </div>
-        <p class="shelf__blurb">Free tools for PC players. The tracker and the overlay read the game's official Stats API and never touch its memory, so they run with Easy Anti-Cheat on. Roll picks your next training pack.</p>
+        <p class="shelf__blurb">Free tools for PC players. The tracker and the overlay read the game's official Stats API and never touch its memory, so they run with Easy Anti-Cheat on. Roll picks your next training pack. On a console? The <a href="https://rl-coach.gitato.net/portal">console portal</a> tracks your rank and sessions in the browser, no PC needed.</p>
         <div class="grid" data-grid="rl"></div>
         <script>fillShelf("rl")</script>
       </section>
@@ -878,7 +878,7 @@
       <ul style="margin-top:24px;display:grid;gap:8px">
         <li><a href="https://rltracker.gitato.net">RL Live Tracker</a></li>
         <li><a href="https://rankoverlay.gitato.net">RL Rank Overlay</a></li>
-        <li><a href="https://roll.gitato.net">RL Roll</a></li>
+        <li><a href="https://rl-coach.gitato.net/portal">RL Console Portal</a></li>
         <li><a href="https://game.gitato.net/rts/">Gitato Command</a></li>
         <li><a href="https://game.gitato.net">GITATO — the game</a></li>
         <li><a href="https://spil.gitato.net">Jason's Sprunkiverse</a></li>
@@ -910,6 +910,9 @@
     li.innerHTML = `<a href="${p.url}">${esc(p.title)}</a>`;
     document.getElementById(`fl-${p.shelf}-list`).appendChild(li);
   });
+  // The console portal is a hosted page, not a PROJECTS card.
+  document.getElementById("fl-rl-list").insertAdjacentHTML("beforeend",
+    '<li><a href="https://rl-coach.gitato.net/portal">Console Portal</a></li>');
 
   if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
