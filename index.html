@@ -515,9 +515,9 @@
         <p class="hero__tagline gt-tagline">Projects &amp; experiments by HilsenFar</p>
         <p class="hero__lead">Browser games you can play on a phone, free tools for Rocket League players on PC, and a few small apps. All of it free.</p>
         <dl class="facts">
-          <div class="fact"><dt class="gt-label">Projects</dt><dd class="gt-num" id="f-total">10</dd></div>
-          <div class="fact"><dt class="gt-label">In a browser</dt><dd class="gt-num" id="f-browser">06</dd></div>
-          <div class="fact"><dt class="gt-label">On a phone</dt><dd class="gt-num" id="f-phone">04</dd></div>
+          <div class="fact"><dt class="gt-label">Projects</dt><dd class="gt-num" id="f-total">11</dd></div>
+          <div class="fact"><dt class="gt-label">In a browser</dt><dd class="gt-num" id="f-browser">07</dd></div>
+          <div class="fact"><dt class="gt-label">On a phone</dt><dd class="gt-num" id="f-phone">05</dd></div>
           <div class="fact"><dt class="gt-label">Price</dt><dd class="gt-num">FREE</dd></div>
         </dl>
       </div>
@@ -538,9 +538,10 @@
     <div class="filters" role="group" aria-label="Show projects that run" id="filters">
       <span class="filters__label gt-label">Show</span>
       <button class="gt-chip" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="gt-chip" type="button" data-f="browser" aria-pressed="false">In a browser</button>
-      <button class="gt-chip" type="button" data-f="phone" aria-pressed="false">On a phone</button>
-      <button class="gt-chip" type="button" data-f="windows" aria-pressed="false">Windows</button>
+      <button class="gt-chip" type="button" data-f="browser" aria-pressed="false"><svg class="gi" aria-hidden="true" focusable="false"><use href="icons.svg#gi-globe"></use></svg>Web browser</button>
+      <button class="gt-chip" type="button" data-f="phone" aria-pressed="false"><svg class="gi" aria-hidden="true" focusable="false"><use href="icons.svg#gi-phone"></use></svg>On a phone</button>
+      <button class="gt-chip" type="button" data-f="windows" aria-pressed="false"><svg class="gi" aria-hidden="true" focusable="false"><use href="icons.svg#gi-download"></use></svg>PC</button>
+      <button class="gt-chip" type="button" data-f="console" aria-pressed="false"><svg class="gi" aria-hidden="true" focusable="false"><use href="icons.svg#gi-gamepad"></use></svg>PS / Xbox / Nintendo</button>
       <span class="filters__count gt-serial" id="filters-count" aria-live="polite"></span>
     </div>
 
@@ -562,18 +563,25 @@
       runs: ["windows"], repo: "rl-tracker-releases", release: true,
     },
     {
-      id: "rankoverlay", shelf: "rl", size: "half", sig: "sky",
+      id: "rankoverlay", shelf: "rl", sig: "sky",
       title: "RL Rank Overlay",
       desc: "A transparent in-game overlay with every player's rank in your live lobby: emblem, division and MMR for both teams. Open source, no account, hides itself when the game closes.",
       img: "rankoverlay", url: "https://rankoverlay.gitato.net", cta: "Download",
       runs: ["windows"], repo: "rl-rank-overlay", release: true,
     },
     {
-      id: "roll", shelf: "rl", size: "half", sig: "teal",
+      id: "roll", shelf: "rl", sig: "teal",
       title: "RL Roll",
       desc: "Can't decide what to practice? Roll a random training pack, or filter by category, difficulty or tag first. Runs in your browser; the download adds console tools and a scraper for thousands more packs.",
       img: "roll", url: "https://roll.gitato.net", cta: "Open",
       runs: ["browser", "windows"], repo: "rl-training-randomizer", release: true,
+    },
+    {
+      id: "rlportal", shelf: "rl", sig: "plum",
+      title: "RL Console Portal",
+      desc: "Play on Switch, PlayStation or Xbox? Track your rank, sessions and streaks from the browser — sign up with a platform and a player name. Nothing to install.",
+      img: "rlportal", url: "https://rl-coach.gitato.net/portal", cta: "Open",
+      runs: ["browser", "phone", "console"],
     },
     {
       id: "command", shelf: "games", size: "half", sig: "teal",
@@ -641,9 +649,10 @@
   };
 
   const RUNS = {
-    browser: { label: "Browser", icon: "gi-globe" },
-    phone:   { label: "Phone",   icon: "gi-phone" },
-    windows: { label: "Windows", icon: "gi-download" },
+    browser: { label: "Web browser", icon: "gi-globe" },
+    phone:   { label: "Phone",       icon: "gi-phone" },
+    windows: { label: "PC",          icon: "gi-download" },
+    console: { label: "PS / Xbox / Nintendo", icon: "gi-gamepad" },
   };
   const CTA_ICONS = { download: "gi-download", play: "gi-play", "play now": "gi-play", open: "gi-external" };
 
@@ -896,6 +905,8 @@
       <p class="foot__fine">© HilsenFar · <a href="https://github.com/HilsenFar">github.com/HilsenFar</a></p>
       <p class="foot__fine">The Rocket League tools are fan-made and not affiliated with or endorsed by Psyonix or Epic Games.
         Sprunki characters &amp; sounds by NyankoBfLol (Scratch, CC BY-SA 2.0), fan project.</p>
+      <p class="foot__fine">PlayStation is a trademark of Sony Interactive Entertainment, Xbox of Microsoft, and Nintendo Switch of Nintendo.
+        They are named here only to say where things run — no affiliation or endorsement.</p>
     </div>
     <nav aria-labelledby="fl-rl"><h2 class="gt-label" id="fl-rl">Rocket League</h2><ul id="fl-rl-list"></ul></nav>
     <nav aria-labelledby="fl-games"><h2 class="gt-label" id="fl-games">Games</h2><ul id="fl-games-list"></ul></nav>
@@ -910,9 +921,6 @@
     li.innerHTML = `<a href="${p.url}">${esc(p.title)}</a>`;
     document.getElementById(`fl-${p.shelf}-list`).appendChild(li);
   });
-  // The console portal is a hosted page, not a PROJECTS card.
-  document.getElementById("fl-rl-list").insertAdjacentHTML("beforeend",
-    '<li><a href="https://rl-coach.gitato.net/portal">Console Portal</a></li>');
 
   if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
